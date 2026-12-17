@@ -1,0 +1,62 @@
+3DSkillUp.art - Free Asset License
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+==========================================================
+
+ATTRIBUTION NAME: 3dskillup.art
+OFFICIAL WEBSITE:  https://3dskillup.art/
+LICENSE SUMMARY:  https://creativecommons.org/licenses/by/4.0/
+FULL LEGAL TEXT:  https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+LICENSED MATERIAL
+-----------------
+The original free HDRI environment/lighting maps provided in the same free
+asset archive by 3dskillup.art are licensed under CC BY 4.0 unless a file is
+clearly marked otherwise. This includes original previews where supplied
+and owned by the licensor.
+
+
+WHAT YOU MAY DO
+---------------
+Subject to the official CC BY 4.0 license, you may:
+- Use the licensed material in personal and commercial projects.
+- Copy, share and redistribute the licensed material, including as standalone files.
+- Adapt, modify and incorporate the material into other works.
+
+ATTRIBUTION WHEN YOU SHARE THE MATERIAL
+---------------------------------------
+When sharing licensed material, including modified versions:
+- Credit the designated attribution name: 3dskillup.art.
+- Retain the supplied copyright, license and disclaimer notices, if applicable.
+- Link to the CC BY 4.0 license or include its text.
+- Link to the source material when reasonably practical (use its specific
+  3dskillup.art asset page if available, otherwise the main website).
+- Indicate if changes were made and retain notices of earlier changes.
+
+Suggested credit (adapt the category and modification note as appropriate):
+
+Free HDRI environments by 3dskillup.art (https://3dskillup.art/)
+Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Changes: none / describe your changes if applicable.
+
+This is a suggested example. Attribution may be given in any reasonable manner
+for the medium, such as project credits, documentation or an asset listing.
+There is no requirement to link to a commercial bundle or provide a dofollow
+backlink. Attribution must not imply endorsement by 3dskillup.art.
+
+IMPORTANT EXCLUSIONS
+--------------------
+- The license applies only to the original free materials described above.
+  It does not license other files in premium/commercial 3DSkillUp bundles.
+- Third-party content specifically identified as separately licensed is
+  governed by its own terms and is not relicensed by this notice.
+- The 3DSkillUp name, logos and trademarks are not licensed for branding
+  or endorsement purposes.
+- Do not impose additional legal or technical restrictions that prevent
+  recipients from exercising the rights granted by CC BY 4.0.
+
+DISCLAIMER
+----------
+The licensed material is supplied as-is, without warranties, to the extent
+permitted by applicable law. Other rights, including trademark, privacy or
+publicity rights, may still apply. In the event of any inconsistency, the
+official CC BY 4.0 legal code linked above controls.

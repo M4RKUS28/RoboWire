@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboWire · Skill-Werkstatt</title>
+  <link rel="icon" href="/r1.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/skills.css">
+  <script defer src="/vendor/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/skills.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" fill="currentColor"><path d="M18 0 34 9v8l-7 4-7-4 7-4-9-5-9 5v10l9 5 5-3 7 4-12 7L2 27V9ZM12 15l6-3 6 3-6 4 15 8-6 4-15-9Z"/></svg>RoboWire</a>
+    <nav>
+      <button data-url="/" title="Simulation"><i data-lucide="box"></i>Simulation</button>
+      <button data-url="/lab.html" title="Greiflabor"><i data-lucide="flask-conical"></i>Greiflabor</button>
+      <button class="active" data-url="/skills.html" title="Skills"><i data-lucide="blocks"></i>Skills</button>
+    </nav>
+    <div class="system"><span class="dot"></span><span id="health">Lokal</span></div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow">GALAXEA R1 &nbsp; / &nbsp; B04</div>
+      <h1>Skill-Werkstatt</h1>
+      <p>Qwen4 plant die Bewegung. PhysX entscheidet anhand der Messwerte, ob sie funktioniert.</p>
+    </div>
+    <div class="columns">
+      <form id="design">
+        <h2>Neuer Skill</h2>
+        <fieldset>
+          <label>Trainingsaufgabe<select id="task">
+            <option value="cube">Würfel umsetzen</option>
+            <option value="psu">Netzteil ausziehen und einsetzen</option>
+            <option value="swap">SSD wechseln</option>
+          </select></label>
+          <label>Skill-Name<input id="name" required minlength="3" maxlength="48" pattern="[\p{L}\p{N} _\-]+" title="3–48 Zeichen: Buchstaben, Zahlen, Leerzeichen, - und _"></label>
+          <label>Ziel für Qwen4<textarea id="description" minlength="5" maxlength="400" rows="4" required></textarea></label>
+          <div id="metrics"></div>
+          <p id="criteria"></p>
+          <button id="submit"><i data-lucide="play"></i>Erstellen &amp; lernen</button>
+        </fieldset>
+        <p id="hint">Der Lernlauf nutzt die lokale GPU. Das Greiflabor ist bis zum Abschluss belegt.</p>
+      </form>
+      <div class="right">
+        <section id="progress">
+          <div class="eyebrow">LERNLAUF &nbsp; / &nbsp; QWEN4 · 35B</div>
+          <h2 id="title">Noch kein Lernlauf</h2>
+          <div id="phase" role="status"></div>
+          <div id="track"><span>Vorschlag</span><span>Simulation</span><span>Kontrolle</span><span>Freigabe</span></div>
+          <div id="attempts"></div>
+          <button id="cancel" hidden>Lernlauf abbrechen</button>
+          <details><summary>Was lernt Qwen4?</summary>
+            <p>Für Würfel und Netzteil entwirft das Modell eigene Wegpunkte, Öffnungen und Zeiten. Beim SSD-Wechsel passt es vier Greifparameter einer festen Bewegung an. Die Messziele sind verbindlich, der Freitext hilft beim Entwurf.</p>
+            <p>Nach einem Fehlversuch erhält Qwen4 die Messwerte und kann bis zu zweimal nachbessern. Erst nach einer separaten Kontrollgruppe speichert RoboWire den Skill. Es ändert keine Modellgewichte.</p>
+          </details>
+        </section>
+        <section>
+          <div class="library-title"><h2>Geprüfte Skills</h2><strong id="count">0</strong></div>
+          <div id="library"></div>
+        </section>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+  </main>
+</body>
+</html>

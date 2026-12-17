@@ -1,0 +1,325 @@
+{
+  "id": "7b4322c1511849489aa1092e3dcc26f4",
+  "name": "Pr\u00fcfablage mit Seitenschub",
+  "version": 1,
+  "description": "Lege den W\u00fcrfel auf der Pr\u00fcfposition ab, schiebe ihn mit dem rechten Finger um 3 cm nach links und greife ihn erneut. Hebe ihn wieder an und lege ihn auf die urspr\u00fcngliche Pr\u00fcfposition zur\u00fcck.",
+  "task": "cube",
+  "goal": {
+    "y_mm": 165,
+    "lift_mm": 75,
+    "push_mm": 30
+  },
+  "model": "qwen4-35b-a3b-compact",
+  "started": 1797539898.8037398,
+  "history": [
+    {
+      "recipe": [
+        [
+          550,
+          250,
+          7,
+          88,
+          15
+        ],
+        [
+          615,
+          250,
+          7,
+          88,
+          55
+        ],
+        [
+          615,
+          250,
+          7,
+          38,
+          24
+        ],
+        [
+          615,
+          250,
+          92,
+          38,
+          55
+        ],
+        [
+          550,
+          250,
+          92,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          92,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          11,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          7,
+          88,
+          24
+        ],
+        [
+          550,
+          165,
+          7,
+          88,
+          15
+        ],
+        [
+          550,
+          215,
+          7,
+          88,
+          55
+        ],
+        [
+          550,
+          195,
+          7,
+          88,
+          55
+        ],
+        [
+          550,
+          195,
+          7,
+          38,
+          24
+        ],
+        [
+          550,
+          195,
+          92,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          92,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          11,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          7,
+          88,
+          24
+        ]
+      ],
+      "trials": [
+        {
+          "push_phase": 4,
+          "slide_mm": 29.887601733207703,
+          "second_lift_mm": 40.94033241271955,
+          "success": true,
+          "shift": 0.0,
+          "measured_mm": null,
+          "width_mm": 34,
+          "latched": false,
+          "contacts": [
+            "Cube",
+            "Table"
+          ],
+          "driven_mm": 0,
+          "press_mm": 0,
+          "extracted_mm": 0,
+          "lift_mm": 85.11190414428694,
+          "peak_newtons": 44.90705609321594,
+          "cube_xyz_mm": [
+            553,
+            165,
+            1231
+          ]
+        }
+      ],
+      "control": [
+        {
+          "push_phase": 4,
+          "slide_mm": 29.770344495773315,
+          "second_lift_mm": 40.94009399414045,
+          "success": true,
+          "shift": -0.002,
+          "measured_mm": null,
+          "width_mm": 34,
+          "latched": false,
+          "contacts": [
+            "Cube",
+            "Table"
+          ],
+          "driven_mm": 0,
+          "press_mm": 0,
+          "extracted_mm": 0,
+          "lift_mm": 85.11166572570784,
+          "peak_newtons": 44.97404600197102,
+          "cube_xyz_mm": [
+            552,
+            165,
+            1231
+          ]
+        },
+        {
+          "push_phase": 4,
+          "slide_mm": 29.95014190673828,
+          "second_lift_mm": 40.93949794769269,
+          "success": true,
+          "shift": 0.002,
+          "measured_mm": null,
+          "width_mm": 34,
+          "latched": false,
+          "contacts": [
+            "Cube",
+            "Table"
+          ],
+          "driven_mm": 0,
+          "press_mm": 0,
+          "extracted_mm": 0,
+          "lift_mm": 85.11095046997053,
+          "peak_newtons": 44.906165599823,
+          "cube_xyz_mm": [
+            552,
+            165,
+            1231
+          ]
+        }
+      ]
+    }
+  ],
+  "phase": "Gepr\u00fcft und gespeichert",
+  "status": "passed",
+  "recipe": [
+    [
+      550,
+      250,
+      7,
+      88,
+      15
+    ],
+    [
+      615,
+      250,
+      7,
+      88,
+      55
+    ],
+    [
+      615,
+      250,
+      7,
+      38,
+      24
+    ],
+    [
+      615,
+      250,
+      92,
+      38,
+      55
+    ],
+    [
+      550,
+      250,
+      92,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      92,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      11,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      7,
+      88,
+      24
+    ],
+    [
+      550,
+      165,
+      7,
+      88,
+      15
+    ],
+    [
+      550,
+      215,
+      7,
+      88,
+      55
+    ],
+    [
+      550,
+      195,
+      7,
+      88,
+      55
+    ],
+    [
+      550,
+      195,
+      7,
+      38,
+      24
+    ],
+    [
+      550,
+      195,
+      92,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      92,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      11,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      7,
+      88,
+      24
+    ]
+  ],
+  "finished": 1797539962.6153293
+}

@@ -1,0 +1,298 @@
+{
+  "parameters": {
+    "gap_mm": 26,
+    "lift_mm": 10,
+    "retreat_mm": 148,
+    "grip_mm": 9
+  },
+  "model": "qwen4-35b-a3b-compact",
+  "baseline": "swap_v001",
+  "history": [
+    {
+      "parameters": {
+        "gap_mm": 26,
+        "lift_mm": 10,
+        "retreat_mm": 148,
+        "grip_mm": 13
+      },
+      "trials": [
+        {
+          "success": true,
+          "shift": 0.0,
+          "width_mm": 34,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 9.136240482330305,
+          "extracted_mm": 147.6937735080719,
+          "lift_mm": 0,
+          "peak_newtons": 35.418898178188485
+        },
+        {
+          "success": false,
+          "shift": 0.0,
+          "width_mm": 24,
+          "latched": false,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 9.110193252563459,
+          "extracted_mm": 0,
+          "lift_mm": 0,
+          "peak_newtons": 33.88474175080144
+        },
+        {
+          "success": true,
+          "shift": 0.0,
+          "width_mm": 30,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 9.111564159393293,
+          "extracted_mm": 147.75027871131897,
+          "lift_mm": 0,
+          "peak_newtons": 34.276746975280474
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "gap_mm": 19,
+        "lift_mm": 0,
+        "retreat_mm": 148,
+        "grip_mm": 13
+      },
+      "trials": [
+        {
+          "success": false,
+          "shift": 0.0,
+          "width_mm": 34,
+          "latched": false,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B",
+            "Shelf0",
+            "Shelf2"
+          ],
+          "press_mm": 8.496384620666486,
+          "extracted_mm": 148.19185972213745,
+          "lift_mm": 0,
+          "peak_newtons": 228.75767017343406
+        },
+        {
+          "success": false,
+          "shift": 0.0,
+          "width_mm": 24,
+          "latched": false,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 8.496444225311262,
+          "extracted_mm": 0,
+          "lift_mm": 0,
+          "peak_newtons": 32.85391287213703
+        },
+        {
+          "success": false,
+          "shift": 0.0,
+          "width_mm": 30,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B",
+            "Shelf0",
+            "Shelf2"
+          ],
+          "press_mm": 8.497338294982892,
+          "extracted_mm": 334.7269797325134,
+          "lift_mm": 0,
+          "peak_newtons": 297.4976116978007
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "gap_mm": 24,
+        "lift_mm": 10,
+        "retreat_mm": 148,
+        "grip_mm": 13
+      },
+      "trials": [
+        {
+          "success": true,
+          "shift": 0.0,
+          "width_mm": 34,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 8.416633605957013,
+          "extracted_mm": 147.7223837375641,
+          "lift_mm": 0,
+          "peak_newtons": 36.45187933849158
+        },
+        {
+          "success": false,
+          "shift": 0.0,
+          "width_mm": 24,
+          "latched": false,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 8.418004512786847,
+          "extracted_mm": 0,
+          "lift_mm": 0,
+          "peak_newtons": 35.60289625176307
+        },
+        {
+          "success": true,
+          "shift": 0.0,
+          "width_mm": 30,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 8.418123722076398,
+          "extracted_mm": 147.71549940109253,
+          "lift_mm": 0,
+          "peak_newtons": 33.34973529780499
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "gap_mm": 26,
+        "lift_mm": 10,
+        "retreat_mm": 148,
+        "grip_mm": 9
+      },
+      "trials": [
+        {
+          "success": true,
+          "shift": 0.0,
+          "width_mm": 34,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 9.136240482330305,
+          "extracted_mm": 147.86442160606384,
+          "lift_mm": 0,
+          "peak_newtons": 56.07882032675102
+        },
+        {
+          "success": true,
+          "shift": 0.0,
+          "width_mm": 24,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 9.110193252563459,
+          "extracted_mm": 147.71836042404175,
+          "lift_mm": 0,
+          "peak_newtons": 33.88474175080144
+        },
+        {
+          "success": true,
+          "shift": 0.0,
+          "width_mm": 30,
+          "latched": true,
+          "contacts": [
+            "ReleaseButton",
+            "SSD_A",
+            "SSD_B"
+          ],
+          "press_mm": 9.111564159393293,
+          "extracted_mm": 147.72601962089539,
+          "lift_mm": 0,
+          "peak_newtons": 53.12009852293367
+        }
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "success": true,
+      "shift": -0.003,
+      "width_mm": 26,
+      "latched": true,
+      "contacts": [
+        "ReleaseButton",
+        "SSD_A",
+        "SSD_B"
+      ],
+      "press_mm": 9.091536998748762,
+      "extracted_mm": 147.68933296203613,
+      "lift_mm": 0,
+      "peak_newtons": 35.39612403350262
+    },
+    {
+      "success": true,
+      "shift": -0.003,
+      "width_mm": 32,
+      "latched": true,
+      "contacts": [
+        "ReleaseButton",
+        "SSD_A",
+        "SSD_B"
+      ],
+      "press_mm": 9.066622257232648,
+      "extracted_mm": 147.78523683547974,
+      "lift_mm": 0,
+      "peak_newtons": 56.040031820003094
+    },
+    {
+      "success": true,
+      "shift": 0.003,
+      "width_mm": 26,
+      "latched": true,
+      "contacts": [
+        "ReleaseButton",
+        "SSD_A",
+        "SSD_B"
+      ],
+      "press_mm": 9.064774513244611,
+      "extracted_mm": 147.68936276435852,
+      "lift_mm": 0,
+      "peak_newtons": 35.395530653738675
+    },
+    {
+      "success": true,
+      "shift": 0.003,
+      "width_mm": 32,
+      "latched": true,
+      "contacts": [
+        "ReleaseButton",
+        "SSD_A",
+        "SSD_B"
+      ],
+      "press_mm": 9.029369354248029,
+      "extracted_mm": 147.7814221382141,
+      "lift_mm": 0,
+      "peak_newtons": 56.00837162176727
+    }
+  ]
+}

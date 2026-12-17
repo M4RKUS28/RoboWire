@@ -1,0 +1,8 @@
+.tools/
+.run/
+.venv*/
+__pycache__/
+*.blend[0-9]*
+*.pyc
+.env
+ucode.elf

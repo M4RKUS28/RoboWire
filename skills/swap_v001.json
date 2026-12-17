@@ -1,0 +1,4 @@
+{
+  "parameters": {"gap_mm": 26, "lift_mm": 10, "retreat_mm": 148, "grip_mm": 13},
+  "origin": "R1 fixture calibration"
+}

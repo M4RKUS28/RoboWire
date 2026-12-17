@@ -1,0 +1,46 @@
+{
+  "model": "qwen4-35b-a3b-compact",
+  "baseline": "diagnose_v001.py",
+  "before": 48,
+  "after": 96,
+  "failures": [
+    {
+      "observed": {
+        "identify": "A01",
+        "thermal": 22
+      },
+      "expected": "power",
+      "actual": "normal"
+    },
+    {
+      "observed": {
+        "identify": "A01",
+        "thermal": 38
+      },
+      "expected": "fan",
+      "actual": "heat"
+    },
+    {
+      "observed": {
+        "identify": "A02",
+        "thermal": 23
+      },
+      "expected": "power",
+      "actual": "normal"
+    },
+    {
+      "observed": {
+        "identify": "A02",
+        "thermal": 38
+      },
+      "expected": "fan",
+      "actual": "heat"
+    }
+  ],
+  "steps": [
+    "identify",
+    "thermal",
+    "fan",
+    "power"
+  ]
+}

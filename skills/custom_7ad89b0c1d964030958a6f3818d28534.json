@@ -1,0 +1,217 @@
+{
+  "id": "7ad89b0c1d964030958a6f3818d28534",
+  "name": "Pr\u00fcfablage links",
+  "version": 1,
+  "description": "Hebe den W\u00fcrfel vorsichtig an, transportiere ihn waagerecht und lege ihn auf der markierten Pr\u00fcfposition ab. \u00d6ffne den Greifer vor dem R\u00fcckzug.",
+  "task": "cube",
+  "goal": {
+    "y_mm": 165,
+    "lift_mm": 75
+  },
+  "model": "qwen4-35b-a3b-compact",
+  "started": 1797538925.0435998,
+  "history": [
+    {
+      "recipe": [
+        [
+          480,
+          250,
+          0,
+          96,
+          24
+        ],
+        [
+          530,
+          250,
+          7,
+          96,
+          55
+        ],
+        [
+          615,
+          250,
+          7,
+          96,
+          55
+        ],
+        [
+          615,
+          250,
+          7,
+          38,
+          24
+        ],
+        [
+          615,
+          250,
+          85,
+          38,
+          55
+        ],
+        [
+          580,
+          200,
+          85,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          85,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          11,
+          38,
+          55
+        ],
+        [
+          550,
+          165,
+          11,
+          96,
+          24
+        ]
+      ],
+      "trials": [
+        {
+          "success": true,
+          "shift": 0.0,
+          "measured_mm": null,
+          "width_mm": 34,
+          "latched": false,
+          "contacts": [
+            "Cube",
+            "Table"
+          ],
+          "driven_mm": 0,
+          "press_mm": 0,
+          "extracted_mm": 0,
+          "lift_mm": 78.76925468444807,
+          "peak_newtons": 44.90705609321594,
+          "cube_xyz_mm": [
+            549,
+            165,
+            1231
+          ]
+        }
+      ],
+      "control": [
+        {
+          "success": true,
+          "shift": -0.002,
+          "measured_mm": null,
+          "width_mm": 34,
+          "latched": false,
+          "contacts": [
+            "Cube",
+            "Table"
+          ],
+          "driven_mm": 0,
+          "press_mm": 0,
+          "extracted_mm": 0,
+          "lift_mm": 78.61237525939924,
+          "peak_newtons": 44.90705609321594,
+          "cube_xyz_mm": [
+            550,
+            165,
+            1231
+          ]
+        },
+        {
+          "success": true,
+          "shift": 0.002,
+          "measured_mm": null,
+          "width_mm": 34,
+          "latched": false,
+          "contacts": [
+            "Cube",
+            "Table"
+          ],
+          "driven_mm": 0,
+          "press_mm": 0,
+          "extracted_mm": 0,
+          "lift_mm": 78.62989902496321,
+          "peak_newtons": 44.906165599823,
+          "cube_xyz_mm": [
+            550,
+            165,
+            1231
+          ]
+        }
+      ]
+    }
+  ],
+  "phase": "Gepr\u00fcft und gespeichert",
+  "status": "passed",
+  "recipe": [
+    [
+      480,
+      250,
+      0,
+      96,
+      24
+    ],
+    [
+      530,
+      250,
+      7,
+      96,
+      55
+    ],
+    [
+      615,
+      250,
+      7,
+      96,
+      55
+    ],
+    [
+      615,
+      250,
+      7,
+      38,
+      24
+    ],
+    [
+      615,
+      250,
+      85,
+      38,
+      55
+    ],
+    [
+      580,
+      200,
+      85,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      85,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      11,
+      38,
+      55
+    ],
+    [
+      550,
+      165,
+      11,
+      96,
+      24
+    ]
+  ],
+  "finished": 1797538977.3662615
+}

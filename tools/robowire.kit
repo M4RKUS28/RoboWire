@@ -1,0 +1,22 @@
+[package]
+title = "RoboWire PhysX"
+version = "1.0.0"
+
+[dependencies]
+"omni.kit.usd.layers" = {}
+"omni.physics.physx" = {}
+"omni.physics.stageupdate" = {}
+"omni.physx" = {}
+"omni.timeline" = {}
+"isaacsim.core.version" = {}
+
+[settings.app]
+name = "RoboWire"
+settings.persistent = false
+file.ignoreUnsavedOnExit = true
+player.useFixedTimeStepping = true
+player.targetFramerate = 60
+fastShutdown = true
+
+[settings.app.exts.folders]
+'++' = ["${app}/../.venv-isaac/lib/python3.11/site-packages/isaacsim/extscache"]

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboWire · Greiflabor</title>
+  <link rel="icon" href="/r1.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/lab.css">
+  <script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/examples/jsm/"}}</script>
+  <script defer src="/vendor/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/lab.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" fill="currentColor"><path d="M18 0 34 9v8l-7 4-7-4 7-4-9-5-9 5v10l9 5 5-3 7 4-12 7L2 27V9ZM12 15l6-3 6 3-6 4 15 8-6 4-15-9Z"/></svg>RoboWire</a>
+    <nav>
+      <button id="back" title="Simulation"><i data-lucide="box"></i>Simulation</button>
+      <button class="active" id="lab" title="Greiflabor"><i data-lucide="flask-conical"></i>Greiflabor</button>
+      <button id="workshop" title="Skill-Werkstatt"><i data-lucide="blocks"></i>Skills</button>
+      <button id="training" title="Lernläufe"><i data-lucide="chart-no-axes-combined"></i>Lernläufe</button>
+    </nav>
+    <div class="system"><span class="dot"></span><span id="health">Station B04</span></div>
+    <button class="icon" id="background" title="Panorama und Gaussian Splatting"><i data-lucide="scan-line"></i></button>
+  </header>
+  <main>
+    <section class="viewport">
+      <div id="canvas"></div>
+      <div class="location"><div class="eyebrow">B04 &nbsp; / &nbsp; U25</div><h1>Serviceplatz</h1></div>
+      <div class="switch panel">
+        <button data-cam="orbit" class="active">3D</button>
+        <button data-cam="close">Detail</button>
+        <button data-cam="head">Kopf</button>
+        <button data-cam="wrist">Hand</button>
+      </div>
+      <div id="notice">Modelle laden …</div>
+      <div class="playback panel">
+        <button id="play" title="Messdaten abspielen" disabled><i data-lucide="play"></i></button>
+        <input type="range" aria-label="Zeitpunkt" id="seek" min="0" value="0" max="100" disabled>
+        <time id="stamp">0.00 s</time>
+      </div>
+      <button class="panel" id="depth" title="Lineare Kameratiefe">RGB</button>
+    </section>
+    <aside>
+      <section>
+        <div class="eyebrow">GALAXEA R1 &nbsp; / &nbsp; PHYSX</div>
+        <h2>Trainingsstation</h2>
+        <p>Jeder Versuch startet mit einem neuen Roboter und zurückgesetzten Bauteilen.</p>
+        <label>Aufgabe oder Skill<select id="task" disabled>
+          <optgroup id="learned" label="Gelernte Skills" hidden></optgroup>
+          <optgroup label="Standardaufgaben">
+          <option value="swap">SSD wechseln · U25</option>
+          <option value="psu">Netzteilschiene prüfen · B</option>
+          <option value="button">Entriegelung drücken</option>
+          <option value="cube">Würfel umsetzen</option>
+          <option value="drive">Radantrieb prüfen</option>
+          <option value="manual">Handbetrieb · beide Greifer</option>
+          </optgroup>
+        </select></label>
+        <div id="skill-info" hidden>
+          <strong id="skill-type"></strong>
+          <p id="skill-description"></p>
+          <p id="skill-goals"></p>
+        </div>
+        <label id="size">Griffbreite <output id="millimeters">34 mm</output>
+          <input type="range" id="width" min="22" max="38" value="34"></label>
+        <div class="actions">
+          <button id="run" disabled><i data-lucide="play"></i>Versuch starten</button>
+          <button class="icon" id="reset" title="Zurücksetzen"><i data-lucide="rotate-ccw"></i></button>
+        </div>
+        <div id="manual" hidden>
+          <label>Arm<select id="side"><option value="left">Links</option><option value="right">Rechts</option></select></label>
+          <p>In mm ab Boden und Basismitte. Y zeigt zur gewählten Seite. Für den Würfel erst auf 72 mm öffnen, dann 615 / 250 / 1238 anfahren und auf 40 mm schließen.</p>
+          <div class="coords">
+            <label>X<input type="number" id="x" value="480" min="390" max="680"></label>
+            <label>Y<input type="number" id="y" value="250" min="100" max="420"></label>
+            <label>Z<input type="number" id="z" value="1238" min="1060" max="1420"></label>
+          </div>
+          <label>Greiferöffnung <output id="opening">52 mm</output>
+            <input type="range" id="jaw" value="52" min="0" max="100"></label>
+          <button id="move">Ziel anfahren</button>
+        </div>
+      </section>
+      <section>
+        <div class="eyebrow">MESSWERTE</div>
+        <h2 id="phase">Bereit</h2>
+        <dl>
+          <div><dt>Fingerkontakt</dt><dd id="contact">–</dd></div>
+          <div><dt>Kontaktkraft</dt><dd id="force">–</dd></div>
+          <div><dt>Greiferöffnung</dt><dd id="gap">–</dd></div>
+          <div><dt id="motion">Auszug</dt><dd id="travel">–</dd></div>
+          <div><dt>Verriegelung</dt><dd id="lock">–</dd></div>
+        </dl>
+        <p id="result" aria-live="polite">Die Auswertung prüft Kontakt und Endpositionen der Bauteile.</p>
+      </section>
+    </aside>
+  </main>
+  <dialog id="train"><div class="dialog-head"><h2>Lernläufe</h2><button title="Schließen"><i data-lucide="x"></i></button></div><div id="details"></div></dialog>
+  <dialog id="splats">
+    <div class="dialog-head"><h2>Umgebung</h2><button title="Schließen"><i data-lucide="x"></i></button></div>
+    <label>360°-Panorama und Licht<select id="panorama"><option value="cage">Serverhalle · Gitter</option><option value="network">Netzwerkgang · Glasfaser</option></select></label>
+    <p>HDRIs: <a href="https://3dskillup.art/">3dskillup.art</a>, CC BY 4.0 · angepasst. KI-unterstützte Panoramen.</p>
+    <h2>Gaussian Splatting</h2>
+    <p>Nur der Hintergrund ändert sich. Lokale Scans bleiben im Browser. Die Kollisionsgeometrie kommt aus PhysX.</p>
+    <button id="sample">Synthetischen Gang laden</button>
+    <label>Eigener Scan · PLY, SPLAT, SPZ<input type="file" id="scan" accept=".splat,.ply,.spz"></label>
+    <label>Skalierung<input type="range" id="scale" min=".1" max="5" step=".01" value="1"></label>
+    <label>Drehung<input type="range" id="turn" min="-180" max="180" value="0"></label>
+    <label>Höhe<input type="range" id="height" min="-5" max="5" step=".05" value="0"></label>
+    <button id="off">Zurück zum Panorama</button>
+  </dialog>
+</body>
+</html>

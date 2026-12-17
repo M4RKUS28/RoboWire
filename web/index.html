@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboWire · Leitstand</title>
+  <link rel="icon" href="/r1.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{"imports":{"three":"/vendor/build/three.module.js"}}</script>
+  <script defer src="/vendor/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M18 0 34 9v8l-7 4-7-4 7-4-9-5-9 5v10l9 5 5-3 7 4-12 7L2 27V9Z"/>
+        <path fill="currentColor" d="m12 15 6-3 6 3-6 4 15 8-6 4-15-9Z"/>
+      </svg>
+      RoboWire
+    </div>
+    <nav>
+      <button data-tab="simulation" class="active"><i data-lucide="box"></i>Simulation</button>
+      <button id="laboratory" title="Greiflabor"><i data-lucide="flask-conical"></i>Greiflabor</button>
+      <button data-tab="skills" title="Skill-Werkstatt"><i data-lucide="blocks"></i>Skills</button>
+      <button data-tab="log"><i data-lucide="scroll-text"></i>Protokoll</button>
+    </nav>
+    <div class="system"><span class="dot"></span><span id="health">Verbinde …</span></div>
+    <button class="icon" id="settings" title="Einstellungen"><i data-lucide="settings-2"></i></button>
+  </header>
+  <main class="console">
+    <section class="viewport">
+      <div id="canvas"></div>
+      <div class="location">
+        <div class="eyebrow">DC-01 <span>/</span> <b id="backend">KINEMATIK</b></div>
+        <h1>Serverhalle 01</h1>
+      </div>
+      <div class="switch panel">
+        <button id="three" class="active"><i data-lucide="box"></i>3D</button>
+        <button id="overview" title="Isometrische Übersicht"><i data-lucide="layers"></i>Übersicht</button>
+        <button id="bev"><i data-lucide="map"></i>BEV</button>
+      </div>
+      <div id="loading">Szene wird geladen …</div>
+      <button id="tag" hidden><i data-lucide="bot"></i>R1</button>
+      <div id="rack" class="panel" hidden>
+        <strong></strong><button id="inspect">Prüfen</button><button id="closeRack" title="Schließen"><i data-lucide="x"></i></button>
+      </div>
+      <div class="camera panel">
+        <button id="plus" title="Vergrößern"><i data-lucide="plus"></i></button>
+        <button id="minus" title="Verkleinern"><i data-lucide="minus"></i></button>
+        <button id="center" title="Roboter zentrieren"><i data-lucide="scan"></i></button>
+        <button id="home" title="Ansicht zurücksetzen"><i data-lucide="maximize"></i></button>
+      </div>
+      <div id="axes" aria-hidden="true">
+        <svg viewBox="-40 -40 80 80">
+          <g color="#2876ed"><line/><text>Z</text></g>
+          <g color="#f05a63"><line/><text>X</text></g>
+          <g color="#13a67e"><line/><text>Y</text></g>
+          <circle r="4" fill="#566378"/>
+        </svg>
+      </div>
+      <div class="transport panel">
+        <button data-action="pause" title="Pausieren" id="pause"><i data-lucide="pause"></i></button>
+        <button data-action="reset" title="Simulation zurücksetzen"><i data-lucide="rotate-ccw"></i></button>
+        <time id="clock">00:00:00</time>
+        <button data-action="speed" id="speed" title="Geschwindigkeit ändern">1×</button>
+        <button data-action="stop" title="Auftrag abbrechen" id="stop" disabled><i data-lucide="square"></i></button>
+      </div>
+    </section>
+    <div id="split" role="separator" tabindex="0" aria-label="Chatgröße" aria-orientation="vertical" title="Ziehen zum Vergrößern · Doppelklick zum Zurücksetzen"></div>
+    <aside>
+      <section class="robot">
+        <div class="eyebrow">AKTIVER ROBOTER</div>
+        <div class="profile">
+          <img src="/r1.png" alt="Galaxea R1">
+          <div><h2>Galaxea R1</h2><div class="status"><span class="dot"></span><span id="phase">Bereit</span></div></div>
+          <div class="charge"><i data-lucide="battery-full"></i><span id="battery">86 %</span></div>
+        </div>
+      </section>
+      <section class="chat">
+        <div class="chat-title">
+          <i data-lucide="messages-square"></i><h2>Roboter-Chat</h2>
+          <button id="pick-skill" title="Geprüften Skill starten"><i data-lucide="blocks"></i>Skills</button>
+          <button id="clear" title="Neuer Chat · Protokoll bleibt erhalten"><i data-lucide="square-pen"></i>Neuer Chat</button>
+        </div>
+        <details id="sequence" hidden><summary></summary><ol></ol></details>
+        <div id="messages" aria-live="polite"></div>
+        <div class="composer">
+          <div class="prompts">
+            <div class="eyebrow">SCHNELLAUFTRÄGE</div>
+            <button id="replace" hidden data-task="Tausche den Lüfter an B04"><i data-lucide="fan"></i>Lüfter an B04 tauschen</button>
+            <button data-task="Prüfe Rack B04"><i data-lucide="scan-line"></i>Rack B04 prüfen</button>
+            <button data-task="Prüfe B04, tausche bei Bedarf den Lüfter, prüfe erneut und fahre zum Dock"><i data-lucide="list-checks"></i>Wartungsrunde B04 + Dock</button>
+            <button data-task="Miss die Temperatur an A02"><i data-lucide="thermometer"></i>Temperatur an A02 messen</button>
+            <button data-task="Fahre zur Ladestation"><i data-lucide="battery-charging"></i>Zur Ladestation fahren</button>
+          </div>
+          <form>
+            <textarea rows="2" placeholder="Prüfe A01 und B04, dann zum Dock …" aria-label="Auftrag" maxlength="600"></textarea>
+            <div class="form-bar"><span><i data-lucide="cpu"></i><span id="model">Lokaler Planer</span></span><button aria-label="Senden"><i data-lucide="arrow-up"></i></button></div>
+          </form>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog>
+    <div class="dialog-head"><h2></h2><button title="Schließen"><i data-lucide="x"></i></button></div>
+    <div id="details"></div>
+  </dialog>
+</body>
+</html>

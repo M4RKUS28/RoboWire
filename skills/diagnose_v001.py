@@ -1,0 +1,3 @@
+def diagnose():
+    identify()
+    thermal()
